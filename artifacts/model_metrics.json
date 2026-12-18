@@ -1,0 +1,27 @@
+{
+  "model": "LightGBM external-augmented classifier",
+  "dataset": "CICIDS2017 untouched test set",
+  "baseline": {
+    "accuracy": 0.999016,
+    "balanced_accuracy": 0.906323,
+    "macro_f1": 0.911704,
+    "weighted_f1": 0.99903,
+    "macro_pr_auc": 0.931409,
+    "log_loss": 0.003142
+  },
+  "external_augmented": {
+    "accuracy": 0.999032,
+    "balanced_accuracy": 0.908486,
+    "macro_f1": 0.912963,
+    "weighted_f1": 0.999048,
+    "macro_pr_auc": 0.931445,
+    "log_loss": 0.003135
+  },
+  "notes": [
+    "External records were used for training only.",
+    "Evaluation was performed on the untouched CICIDS2017 test set.",
+    "Improvement over baseline was modest.",
+    "Rare classes have very small test support.",
+    "These results do not establish independent generalization to CSE-CIC-IDS2018."
+  ]
+}

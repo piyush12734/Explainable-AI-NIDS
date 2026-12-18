@@ -1,0 +1,38 @@
+LIVE DASHBOARD + PER-FLOW SHAP PATCH
+
+Purpose
+- Connect replay predictions to the dashboard's live summary cards, traffic-classification donut, and recent-detections list.
+- Include cumulative per-class counts in replay WebSocket stats.
+- Add an on-demand per-flow SHAP explanation panel. Select Explain beside a replay event or click a replay-backed recent detection.
+
+Files in this patch
+- backend/services/replay_service.py
+- frontend/src/App.tsx
+- frontend/src/styles.css
+
+Installation (Windows)
+1. Stop the backend and frontend terminals with Ctrl+C.
+2. Make a backup copy of these three existing files (or copy the entire project folder).
+3. Extract this ZIP into the project root: D:\NIDS_Dashboard_Completed_Source
+4. Allow Windows to overwrite the three matching files. The ZIP does not contain or replace anything in artifacts/.
+5. Restart the backend and frontend using the same commands you already used.
+
+What changes
+- During replay, the top four summary cards show current replay totals.
+- The traffic classification donut and legend use cumulative class counts from the replay, including uploaded CSV replay.
+- Recent detections show the latest non-BENIGN replay predictions.
+- Each replay event has an Explain action. It calls the existing POST /api/explain endpoint and displays the top positive and negative SHAP contributors for that event's predicted class.
+- SHAP is calculated only when requested, not for every flow, to avoid slowing down replay.
+- Global feature importance and model-performance metrics remain static model/evaluation information; they are not expected to change during replay.
+
+Important interpretation
+SHAP values here are raw LightGBM model-output contributions for the selected predicted class. They are not percentages, causal claims, or direct changes in predicted probability.
+
+Validation performed on the patch source
+- Python syntax compilation passed for the changed backend replay service.
+- A three-flow replay test confirmed cumulative per-class counts sum to the processed total.
+- A real demo flow was predicted and its SHAP explanation successfully calculated with the existing model/artifacts.
+- The updated App.tsx passed TypeScript/JSX transpilation syntax checking.
+- A full Vite production build was not run because frontend package installation did not complete in the validation environment.
+
+The trained model, feature order, class names, preprocessing, and artifacts are not modified.

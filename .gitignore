@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Large datasets
+data/raw/
+*.csv
+*.zip
+
+# Sensitive files
+.env
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+.DS_Store
